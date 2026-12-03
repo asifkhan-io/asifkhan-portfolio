@@ -3,32 +3,60 @@ import { ContactForm } from "./components/contact-form";
 import { HeroArt } from "./components/hero-art";
 import { SiteHeader } from "./components/site-header";
 
-const projects = [
+type Project = {
+  number: string;
+  name: string;
+  type: string;
+  description: string;
+  stack: string;
+  href?: string;
+  caseStudy?: string;
+  source?: string;
+  visual: string;
+  label: string;
+};
+
+const projects: Project[] = [
   {
     number: "01",
-    name: "Notes, with a proper foundation",
-    type: "FULL-STACK WEB APP",
+    name: "Clinova",
+    type: "FLAGSHIP · DENTAL BOOKING PRODUCT",
     description:
-      "A notes app built around a relational PostgreSQL schema, Drizzle ORM, and typed data access, rendered with React Server Components and Suspense.",
-    stack: "Next.js · TypeScript · PostgreSQL · Drizzle",
-    href: "https://notes-app-black-five-88.vercel.app/",
-    caseStudy: "/projects/notes-app",
-    visual: "notes",
-    label: "N / 01",
+      "A bilingual dental-clinic booking product with public appointment flows, clinic operations screens, and server-validated scheduling.",
+    stack: "Next.js · PostgreSQL · Drizzle · Better Auth",
+    href: "https://clinova-beta.vercel.app/",
+    caseStudy: "/projects/clinova",
+    visual: "clinova",
+    label: "CARE / 01",
   },
   {
     number: "02",
-    name: "A conversational AI interface",
-    type: "AI PRODUCT",
+    name: "Notes, with a proper foundation",
+    type: "FULL-STACK WEB APP",
     description:
-      "A responsive chat interface connected to the Groq API through a Next.js Route Handler, with the model configured through environment variables.",
-    stack: "Next.js · TypeScript · Groq API",
-    href: "https://asif-chatbot.vercel.app/",
-    visual: "chat",
-    label: "AI / 02",
+      "A signed-in notes workspace built on user-scoped PostgreSQL data, Drizzle queries, and a server-rendered Next.js interface.",
+    stack: "Next.js · TypeScript · PostgreSQL · Drizzle",
+    href: "https://notes-app-black-five-88.vercel.app/",
+    caseStudy: "/projects/notes-app",
+    source: "https://github.com/asifkhan-io/NotesApp",
+    visual: "notes",
+    label: "N / 02",
   },
   {
     number: "03",
+    name: "A conversational AI interface",
+    type: "AI PRODUCT",
+    description:
+      "A streaming Groq chat with browser-saved conversations, selectable assistant personas, Markdown replies, and image or text attachments.",
+    stack: "Next.js · React · Groq API · Markdown",
+    href: "https://asif-chatbot.vercel.app/",
+    caseStudy: "/projects/ai-chatbot",
+    source: "https://github.com/asifkhan-io/AI-Chatbot",
+    visual: "chat",
+    label: "AI / 03",
+  },
+  {
+    number: "04",
     name: "BoldStride",
     type: "SHOPIFY STOREFRONT",
     description:
@@ -36,40 +64,31 @@ const projects = [
     stack: "Shopify · Liquid · Dawn",
     href: "https://boldstride.shop/",
     visual: "shop",
-    label: "SHOP / 03",
-  },
-  {
-    number: "04",
-    name: "Travel Me",
-    type: "WEB EXPERIENCE",
-    description:
-      "A responsive travel agency landing page with Supabase email sign-up and login, deployed on Vercel.",
-    stack: "Next.js · React · Supabase Auth",
-    href: "https://travel-me-lilac.vercel.app/",
-    visual: "travel",
-    label: "WEB / 04",
+    label: "SHOP / 04",
   },
   {
     number: "05",
-    name: "NodeMedCore",
-    type: "BUSINESS WEBSITE",
+    name: "Travel Me",
+    type: "WEB EXPERIENCE",
     description:
-      "A responsive business website built from reusable React components, custom CSS layouts, and interactive navigation.",
-    stack: "React · CSS",
-    href: "https://nodemedcore.com/",
-    visual: "med",
+      "A Next.js rebuild of the Jadoo travel landing-page experience, with responsive editorial sections and Supabase-backed sign-up and account routes.",
+    stack: "Next.js · React · Supabase Auth",
+    href: "https://travel-me-lilac.vercel.app/",
+    source: "https://github.com/asifkhan-io/travel-me",
+    visual: "travel",
     label: "WEB / 05",
   },
   {
     number: "06",
-    name: "Clinova",
-    type: "DENTAL BOOKING EXPERIENCE",
+    name: "NodeMedCore",
+    type: "BUSINESS WEBSITE",
     description:
-      "A bilingual appointment-booking experience for dental clinics, presenting patient-facing information in English and Arabic.",
-    stack: "ENGLISH · العربية",
-    href: "https://clinova-beta.vercel.app/",
-    visual: "clinova",
-    label: "CARE / 06",
+      "A healthcare services website composed from React sections for services, process, supporting information, and contact, with responsive navigation.",
+    stack: "React · Vite · CSS",
+    href: "https://nodemedcore.com/",
+    source: "https://github.com/asifkhan-io/nodemedcore-react",
+    visual: "med",
+    label: "WEB / 06",
   },
   {
     number: "07",
@@ -158,7 +177,7 @@ export default function Home() {
 
         <div className="project-grid">
           {projects.map((project) => (
-            <article className="project-card" key={project.number}>
+            <article className={`project-card${project.number === "01" ? " project-card-featured" : ""}`} key={project.number}>
               <div className={`project-visual visual-${project.visual}`}>
                 <span className="visual-index">{project.label}</span>
                 <div className="visual-art" aria-hidden="true">
@@ -188,6 +207,11 @@ export default function Home() {
                   Read the case study <span aria-hidden="true">↗</span>
                 </a>
               )}
+              {project.source && (
+                <a className="project-source-link" href={project.source} target="_blank" rel="noreferrer">
+                  Source <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -201,18 +225,22 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p>
-              I’m studying Software Engineering at International Islamic
-              University Islamabad, while building projects that take me from
-              polished interfaces to databases, authentication, and AI APIs.
+              I’m Asif Khan, a BS Software Engineering student at International
+              Islamic University Islamabad. I build full-stack web products and
+              AI-assisted workflows, learning by taking ideas through the
+              interface, application logic, and data model.
             </p>
             <p>
-              My work has included a live Shopify storefront, full-stack Next.js
-              apps, and no-code automations. I like understanding how the pieces
-              fit together — and making the experience feel simple on the other
-              side.
+              Recent work includes Clinova, a multi-tenant booking product for
+              dental clinics; NotesApp, a user-scoped notes application; and a
+              Groq-powered chat interface. I’m especially interested in the
+              decisions that make software dependable as well as clear to use.
             </p>
             <a className="text-link" href="https://github.com/asifkhan-io" target="_blank" rel="noreferrer">
               Find me on GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a className="text-link" href="/projects/clinova">
+              Read the Clinova case study <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div className="capabilities">

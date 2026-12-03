@@ -4,6 +4,9 @@
 
 - The existing dark editorial homepage and project links are in place.
 - The NotesApp case study is available at `/projects/notes-app` and is linked from the homepage.
+- Clinova is now the featured first project, with a repository-grounded case study at `/projects/clinova`.
+- The AI Chatbot has a code-grounded case study at `/projects/ai-chatbot`; public source links are shown for projects with accessible repositories.
+- Homepage About copy and verified NotesApp, AI Chatbot, Travel Me, and NodeMedCore summaries now describe repository-visible implementation details.
 - The back-to-top control appears after scrolling past 420px and is shared by the homepage and case study.
 - The contact section now offers direct email, WhatsApp, and a validated contact form.
 - The contact form uses a server-side Next.js Route Handler, Zod validation, and Resend. The Resend API key stays on the server.
@@ -25,6 +28,7 @@
 
 ## Next portfolio work
 
-- Create About and remaining project detail pages.
+- Confirm the Make.com workflow details and whether BoldStride has a source repository suitable for a detailed case study.
+- Create an About detail page if needed after reviewing the CV content.
 - Check the contact and case-study layouts at narrow mobile widths.
 - Review accessibility, metadata, and performance across the full portfolio before deployment.
