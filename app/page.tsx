@@ -1,3 +1,8 @@
+import { BackToTop } from "./components/back-to-top";
+import { ContactForm } from "./components/contact-form";
+import { HeroArt } from "./components/hero-art";
+import { SiteHeader } from "./components/site-header";
+
 const projects = [
   {
     number: "01",
@@ -94,32 +99,21 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Asif Khan home">
-          ASIF KHAN<span>®</span>
-        </a>
-        <nav className="primary-nav" aria-label="Main navigation">
-          <a href="#work">Selected work</a>
-          <a href="#about">About</a>
-          <a className="nav-contact" href="#contact">
-            Let’s talk <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </header>
+      <SiteHeader isHome />
 
       <main id="main-content">
       <section className="hero page-shell" id="top" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEERING · ISLAMABAD, PK</p>
+          <p className="eyebrow"><span className="status-dot" /> FULL-STACK DEVELOPER · AI AUTOMATION BUILDER</p>
           <h1 id="hero-title">
-            Thoughtful software.
+            Full-stack products.
             <br />
-            <span>Built to feel</span> human.
+            <span>Built for</span> people.
           </h1>
           <p className="hero-intro">
-            I’m Asif, a full-stack developer and software engineering student.
-            I turn ideas into useful web products, commerce experiences, and
-            AI-powered workflows.
+            I’m Asif Khan, a BS Software Engineering student building full-stack
+            web products and practical AI automations. I work across interfaces,
+            APIs, and data with React, Next.js, and TypeScript.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">
@@ -135,28 +129,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="art-index">FIELD NOTES&nbsp; / &nbsp;01—07</div>
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-          <div className="core-sculpture">
-            <div className="core-shadow" />
-            <div className="core-sphere" />
-            <div className="core-orbit" />
-            <div className="core-satellite" />
-          </div>
-          <div className="art-card art-card-top">
-            <span>01 / SYSTEMS</span>
-            <strong>Clear thinking<br />in every layer.</strong>
-          </div>
-          <div className="art-card art-card-bottom">
-            <span>02 / BUILDING</span>
-            <strong>From first sketch<br />to shipped product.</strong>
-          </div>
-          <div className="art-coordinate">33°41&apos; N<br />73°03&apos; E</div>
-          <div className="art-caption">A PRACTICE IN PROGRESS</div>
-        </div>
+        <HeroArt />
       </section>
 
       <section className="intro-band page-shell" aria-label="Introduction">
@@ -261,10 +234,20 @@ export default function Home() {
               conversations about building useful things.
             </p>
             <a className="contact-email" href="mailto:asifk.code@gmail.com">
-              asifk.code@gmail.com <span aria-hidden="true">↗</span>
+              Email me directly <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              className="whatsapp-link"
+              href="https://wa.me/923359763990?text=Hi%20Asif%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Start a WhatsApp chat with Asif Khan"
+            >
+              Chat on WhatsApp <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
+        <ContactForm />
       </section>
       </main>
 
@@ -275,7 +258,7 @@ export default function Home() {
           <a href="https://github.com/asifkhan-io" target="_blank" rel="noreferrer">GITHUB ↗</a>
           <a href="https://linkedin.com/in/asif-khan-547105375" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         </div>
-        <a className="back-to-top" href="#top" aria-label="Back to top">↑</a>
+        <BackToTop href="#top" />
       </footer>
     </>
   );

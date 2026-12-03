@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackToTop } from "../../components/back-to-top";
+import { SiteHeader } from "../../components/site-header";
 
 export const metadata: Metadata = {
   title: "NotesApp Case Study — Asif Khan",
@@ -48,18 +50,7 @@ export default function NotesAppCaseStudy() {
   return (
     <>
       <Link className="skip-link" href="#case-study-content">Skip to content</Link>
-      <header className="site-header">
-        <Link className="wordmark" href="/#top" aria-label="Asif Khan home">
-          ASIF KHAN<span>®</span>
-        </Link>
-        <nav className="primary-nav" aria-label="Main navigation">
-          <Link href="/#work">Selected work</Link>
-          <Link href="/#about">About</Link>
-          <Link className="nav-contact" href="/#contact">
-            Let’s talk <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="case-study-content" className="case-study">
         <section className="case-hero page-shell" aria-labelledby="case-title">
@@ -248,7 +239,7 @@ export default function NotesAppCaseStudy() {
           <a href="https://github.com/asifkhan-io" target="_blank" rel="noreferrer">GITHUB ↗</a>
           <a href="https://linkedin.com/in/asif-khan-547105375" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         </div>
-        <Link className="back-to-top" href="#case-title" aria-label="Back to top">↑</Link>
+        <BackToTop href="#case-title" />
       </footer>
     </>
   );
