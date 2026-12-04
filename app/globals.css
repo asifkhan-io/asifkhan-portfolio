@@ -74,7 +74,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
   transition: background .2s ease, box-shadow .2s ease;
 }
-.site-header.menu-open::before { background: rgba(16, 17, 15, .96); }
+.site-header:has(.site-menu[open])::before { background: rgba(16, 17, 15, .96); }
+.site-menu { display: contents; }
 .wordmark { font-size: 13px; font-weight: 750; letter-spacing: .1em; }
 .wordmark span { color: var(--accent); font-size: 9px; margin-left: 2px; vertical-align: top; }
 .primary-nav { display: flex; align-items: center; gap: 37px; color: var(--soft); font-size: 12px; }
@@ -97,6 +98,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 }
 .primary-nav a:hover::after, .primary-nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 .mobile-menu-toggle { display: none; }
+.menu-label-close { display: none; }
 
 .hero {
   min-height: 690px;
@@ -386,12 +388,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
     font-size: 8px;
     letter-spacing: .12em;
     cursor: pointer;
+    list-style: none;
   }
+  .mobile-menu-toggle::-webkit-details-marker { display: none; }
+  .site-menu { display: block; }
   .mobile-menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .menu-toggle-icon { display: grid; gap: 4px; width: 17px; }
   .menu-toggle-icon i { display: block; width: 17px; height: 1px; background: var(--accent); transition: transform .2s ease; }
-  .menu-open .menu-toggle-icon i:first-child { transform: translateY(2.5px) rotate(45deg); }
-  .menu-open .menu-toggle-icon i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
+  .site-menu[open] .menu-label-open { display: none; }
+  .site-menu[open] .menu-label-close { display: inline; }
+  .site-menu[open] .menu-toggle-icon i:first-child { transform: translateY(2.5px) rotate(45deg); }
+  .site-menu[open] .menu-toggle-icon i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
   .primary-nav {
     position: absolute;
     top: calc(100% + 1px);
@@ -410,7 +417,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
-  .primary-nav.is-open { display: flex; }
+  .site-menu[open] > .primary-nav { display: flex; }
   .primary-nav a { padding: 15px 8px; border-bottom: 1px solid var(--line); }
   .primary-nav a:last-child { border-bottom: 0; }
   .primary-nav a::after { display: none; }
