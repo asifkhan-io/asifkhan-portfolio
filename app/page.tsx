@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BackToTop } from "./components/back-to-top";
 import { ContactForm } from "./components/contact-form";
 import { HeroArt } from "./components/hero-art";
@@ -5,6 +6,14 @@ import { SiteHeader } from "./components/site-header";
 import { StructuredData } from "./components/structured-data";
 import { ProjectCard } from "./components/project-card";
 import { capabilities, projects } from "./site-data";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Asif Khan | Full-Stack & Next.js Developer" },
+  description:
+    "Asif Khan is an Islamabad-based BS Software Engineering student and full-stack developer building Next.js products and practical AI automations.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
@@ -57,7 +66,7 @@ export default function Home() {
           <p className="section-note">
             Full-stack web applications, e-commerce, and AI automation projects.
             Explore the case studies for implementation details and technology choices.
-            <br /><a className="case-study-link" href="/projects">Browse all projects <span aria-hidden="true">↗</span></a>
+            <br /><Link className="case-study-link" href="/projects">Browse all projects <span aria-hidden="true">↗</span></Link>
           </p>
         </div>
 
@@ -90,12 +99,12 @@ export default function Home() {
             <a className="text-link" href="https://github.com/asifkhan-io" target="_blank" rel="noreferrer">
               Find me on GitHub <span aria-hidden="true">↗</span>
             </a>
-            <a className="text-link" href="/projects/clinova">
+            <Link className="text-link" href="/projects/clinova">
               Read the Clinova case study <span aria-hidden="true">↗</span>
-            </a>
-            <a className="text-link" href="/about">
+            </Link>
+            <Link className="text-link" href="/about">
               More about Asif <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
           <div className="capabilities">
             <p className="section-index">CURRENT TOOLKIT</p>

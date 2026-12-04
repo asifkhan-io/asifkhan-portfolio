@@ -67,6 +67,8 @@ export function ContactForm() {
           name="name"
           type="text"
           autoComplete="name"
+          inputMode="text"
+          enterKeyHint="next"
           minLength={2}
           maxLength={80}
           required
@@ -79,6 +81,8 @@ export function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
+          inputMode="email"
+          enterKeyHint="next"
           maxLength={254}
           required
         />
@@ -91,6 +95,8 @@ export function ContactForm() {
           minLength={20}
           maxLength={5000}
           rows={5}
+          autoComplete="off"
+          enterKeyHint="enter"
           required
         />
       </div>

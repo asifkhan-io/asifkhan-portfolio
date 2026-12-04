@@ -1,4 +1,5 @@
 import type { Project } from "../site-data";
+import Image from "next/image";
 
 type ProjectCardProps = {
   project: Project;
@@ -10,37 +11,30 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
     <article className={`project-card${featured ? " project-card-featured" : ""}`}>
       <div className={`project-visual visual-${project.visual}`}>
         <span className="visual-index">{project.category}</span>
-        <div className="visual-art" aria-hidden="true">
-          <span className="visual-orb" />
-          <span className="visual-panel visual-panel-one" />
-          <span className="visual-panel visual-panel-two" />
-          <span className="visual-panel visual-panel-three" />
+        <div className="project-device-frame">
+          <div className="device-chrome" aria-hidden="true"><i /><i /><i /><span>{project.name}</span></div>
+          <Image
+            className="project-screenshot"
+            src={project.image}
+            alt={`${project.name} interface preview (placeholder artwork)`}
+            fill
+            sizes={featured ? "(max-width: 700px) 100vw, 90vw" : "(max-width: 700px) 100vw, 50vw"}
+          />
         </div>
-        {project.href && <span className="visual-open" aria-hidden="true">↗</span>}
       </div>
       <div className="project-meta">
         <p className="project-type">{project.type}</p>
         <span className="project-number">{project.number}</span>
       </div>
-      <h3>
-        {project.href ? (
-          <a href={project.href} target="_blank" rel="noreferrer">
-            {project.name}
-          </a>
-        ) : project.name}
-      </h3>
+      <h3>{project.name}</h3>
+      <p className="project-outcome">{project.outcome}</p>
       <p className="project-description">{project.description}</p>
       <p className="project-stack">{project.stack}</p>
-      {project.caseStudy && (
-        <a className="case-study-link" href={project.caseStudy}>
-          Read the case study <span aria-hidden="true">↗</span>
-        </a>
-      )}
-      {project.source && (
-        <a className="project-source-link" href={project.source} target="_blank" rel="noreferrer">
-          Source <span aria-hidden="true">↗</span>
-        </a>
-      )}
+      <nav className="project-links" aria-label={`${project.name} links`}>
+        {project.href ? <a href={project.href} target="_blank" rel="noreferrer">Live <span aria-hidden="true">↗</span></a> : <span>Live demo unavailable</span>}
+        {project.source ? <a href={project.source} target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a> : <span>Source unavailable</span>}
+        {project.caseStudy ? <a href={project.caseStudy}>Case study <span aria-hidden="true">↗</span></a> : <span>Case study soon</span>}
+      </nav>
     </article>
   );
 }

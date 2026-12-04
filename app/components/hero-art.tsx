@@ -1,44 +1,6 @@
-"use client";
-
-import type { PointerEvent } from "react";
-
-function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-  if (
-    event.pointerType === "touch" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return;
-  }
-
-  const bounds = event.currentTarget.getBoundingClientRect();
-  if (bounds.width === 0 || bounds.height === 0) return;
-
-  const pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-  const pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-  const element = event.currentTarget;
-
-  element.style.setProperty("--pointer-tilt-x", `${(-pointerY * 3.5).toFixed(2)}deg`);
-  element.style.setProperty("--pointer-tilt-y", `${(pointerX * 5).toFixed(2)}deg`);
-  element.style.setProperty("--pointer-float-x", `${(pointerX * 5).toFixed(2)}px`);
-  element.style.setProperty("--pointer-float-y", `${(pointerY * 4).toFixed(2)}px`);
-}
-
-function resetPointerPosition(event: PointerEvent<HTMLDivElement>) {
-  const element = event.currentTarget;
-  element.style.setProperty("--pointer-tilt-x", "0deg");
-  element.style.setProperty("--pointer-tilt-y", "0deg");
-  element.style.setProperty("--pointer-float-x", "0px");
-  element.style.setProperty("--pointer-float-y", "0px");
-}
-
 export function HeroArt() {
   return (
-    <div
-      className="hero-art"
-      aria-hidden="true"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetPointerPosition}
-    >
+    <div className="hero-art" aria-hidden="true">
       <div className="art-index">FIELD NOTES&nbsp; / &nbsp;01—07</div>
       <div className="orbit orbit-one" />
       <div className="orbit orbit-two" />

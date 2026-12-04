@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { CustomCursor } from "./components/custom-cursor";
+import { Analytics } from "@vercel/analytics/next";
+import { CustomCursorLoader } from "./components/custom-cursor-loader";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,6 +22,15 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#10110f" },
+  ],
+};
 export const metadata: Metadata = {
   metadataBase: new URL("https://asifkhan-portfolio.vercel.app"),
   title: {
@@ -33,7 +43,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Asif Khan", url: "https://asifkhan-portfolio.vercel.app" }],
   creator: "Asif Khan",
   publisher: "Asif Khan",
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -79,7 +88,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <CustomCursor />
+        <CustomCursorLoader />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );
