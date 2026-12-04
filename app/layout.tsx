@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CustomCursor } from "./components/custom-cursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,23 +15,59 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://asifkhan-portfolio.vercel.app"),
-  title: "Asif Khan® — Full-Stack Developer & AI Automation Builder",
+  title: {
+    default: "Asif Khan | Full-Stack & Next.js Developer",
+    template: "%s | Asif Khan",
+  },
   description:
-    "Asif Khan is a full-stack developer and software engineering student building thoughtful web products, commerce experiences, and AI-powered workflows.",
+    "Asif Khan is an Islamabad-based BS Software Engineering student and full-stack developer. Explore Next.js apps and practical AI automation projects.",
+  applicationName: "Asif Khan Portfolio",
+  authors: [{ name: "Asif Khan", url: "https://asifkhan-portfolio.vercel.app" }],
+  creator: "Asif Khan",
+  publisher: "Asif Khan",
+  keywords: [
+    "Asif Khan",
+    "full-stack developer Islamabad",
+    "Next.js developer",
+    "React developer",
+    "AI automation",
+    "BS Software Engineering student",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Asif Khan® — Full-Stack Developer & AI Automation Builder",
+    title: "Asif Khan | Full-Stack & Next.js Developer",
     description:
-      "Thoughtful software, built to feel human. Selected work across web products, commerce, and AI-powered workflows.",
-    url: "https://asifkhan-portfolio.vercel.app",
+      "BS Software Engineering student and full-stack developer in Islamabad. Explore Next.js projects, web applications, and AI automation workflows.",
+    url: "https://asifkhan-portfolio.vercel.app/",
     siteName: "Asif Khan®",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Asif Khan, full-stack developer and software engineering student",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: "Asif Khan® — Full-Stack Developer & AI Automation Builder",
+    card: "summary_large_image",
+    title: "Asif Khan | Full-Stack Developer",
     description:
-      "Thoughtful software, built to feel human. Selected work across web products, commerce, and AI-powered workflows.",
+      "BS Software Engineering student and full-stack developer building Next.js products and practical AI automations.",
+    images: ["/twitter-image"],
   },
 };
 
@@ -40,7 +77,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <CustomCursor />
+      </body>
     </html>
   );
 }

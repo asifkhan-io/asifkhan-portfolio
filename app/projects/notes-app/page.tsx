@@ -4,14 +4,25 @@ import { BackToTop } from "../../components/back-to-top";
 import { SiteHeader } from "../../components/site-header";
 
 export const metadata: Metadata = {
-  title: "NotesApp Case Study — Asif Khan",
+  title: "NotesApp Project Case Study",
   description:
-    "A repository-grounded case study of NotesApp: a Next.js notes application with Auth.js credentials, user-scoped PostgreSQL data, and Drizzle ORM.",
+    "Explore Asif Khan’s NotesApp case study: a Next.js notes app with Auth.js sign-in, user-scoped PostgreSQL data, and Drizzle ORM.",
+  keywords: ["Next.js notes app", "Auth.js", "PostgreSQL", "Drizzle ORM", "full-stack project"],
+  alternates: { canonical: "/projects/notes-app" },
   openGraph: {
-    title: "NotesApp Case Study — Asif Khan",
+    title: "NotesApp Project Case Study | Asif Khan",
     description:
-      "How I built a user-scoped notes workflow with Next.js, Auth.js, Drizzle ORM, and PostgreSQL.",
+      "A signed-in notes workflow built with Next.js, Auth.js, Drizzle ORM, and user-owned PostgreSQL records.",
+    url: "https://asifkhan-portfolio.vercel.app/projects/notes-app",
+    siteName: "Asif Khan®",
     type: "article",
+    images: [{ url: "/projects/notes-app/opengraph-image", width: 1200, height: 630, alt: "NotesApp full-stack project by Asif Khan" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NotesApp Project Case Study | Asif Khan",
+    description: "A signed-in notes workflow with Next.js, Auth.js, Drizzle ORM, and user-owned PostgreSQL data.",
+    images: ["/projects/notes-app/opengraph-image"],
   },
 };
 

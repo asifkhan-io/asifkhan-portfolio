@@ -26,9 +26,6 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
   }, [isOpen]);
 
   const topHref = isHome ? "#top" : "/#top";
-  const workHref = isHome ? "#work" : "/#work";
-  const aboutHref = isHome ? "#about" : "/#about";
-  const contactHref = isHome ? "#contact" : "/#contact";
 
   function closeMenu() {
     setIsOpen(false);
@@ -61,9 +58,9 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
         id="primary-navigation"
         aria-label="Main navigation"
       >
-        <Link href={workHref} onClick={closeMenu}>Selected work</Link>
-        <Link href={aboutHref} onClick={closeMenu}>About</Link>
-        <Link className="nav-contact" href={contactHref} onClick={closeMenu}>
+        <Link href="/projects" onClick={closeMenu}>Projects</Link>
+        <Link href="/about" onClick={closeMenu}>About</Link>
+        <Link className="nav-contact" href="/contact" onClick={closeMenu}>
           Let’s talk <span aria-hidden="true">↗</span>
         </Link>
       </nav>

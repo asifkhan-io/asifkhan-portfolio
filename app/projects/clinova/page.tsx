@@ -4,14 +4,25 @@ import { BackToTop } from "../../components/back-to-top";
 import { SiteHeader } from "../../components/site-header";
 
 export const metadata: Metadata = {
-  title: "Clinova Case Study — Asif Khan",
+  title: "Clinova Project Case Study",
   description:
-    "A codebase-grounded case study of Clinova, a bilingual dental clinic booking product built with Next.js, PostgreSQL, Drizzle ORM, and Better Auth.",
+    "Explore Asif Khan’s Clinova case study: a bilingual dental clinic booking app built with Next.js, PostgreSQL, Drizzle ORM, and Better Auth.",
+  keywords: ["Clinova", "dental booking app", "Next.js project", "full-stack development", "PostgreSQL"],
+  alternates: { canonical: "/projects/clinova" },
   openGraph: {
-    title: "Clinova Case Study — Asif Khan",
+    title: "Clinova Project Case Study | Asif Khan",
     description:
-      "How Clinova handles clinic-scoped access, local-time availability, and race-safe dental appointment booking.",
+      "A bilingual dental clinic booking product with clinic-scoped access, local-time availability, and server-validated appointments.",
+    url: "https://asifkhan-portfolio.vercel.app/projects/clinova",
+    siteName: "Asif Khan®",
     type: "article",
+    images: [{ url: "/projects/clinova/opengraph-image", width: 1200, height: 630, alt: "Clinova dental booking project by Asif Khan" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Clinova Project Case Study | Asif Khan",
+    description: "A bilingual dental clinic booking product with clinic-scoped access and server-validated appointments.",
+    images: ["/projects/clinova/opengraph-image"],
   },
 };
 

@@ -4,14 +4,25 @@ import { BackToTop } from "../../components/back-to-top";
 import { SiteHeader } from "../../components/site-header";
 
 export const metadata: Metadata = {
-  title: "AI Chatbot Case Study — Asif Khan",
+  title: "AI Chatbot Project Case Study",
   description:
-    "A codebase-grounded case study of a streaming Groq chatbot with browser-saved conversations, personas, and Markdown responses.",
+    "Explore Asif Khan’s AI chatbot case study: a Next.js chat interface with streaming Groq responses, saved conversations, and Markdown.",
+  keywords: ["Next.js AI chatbot", "Groq API", "AI product development", "streaming chat", "AI automation"],
+  alternates: { canonical: "/projects/ai-chatbot" },
   openGraph: {
-    title: "AI Chatbot Case Study — Asif Khan",
+    title: "AI Chatbot Project Case Study | Asif Khan",
     description:
-      "How a Next.js Route Handler connects a responsive chat interface to streaming Groq responses.",
+      "A streaming AI chat interface with Groq, browser-saved conversations, selectable personas, and Markdown replies.",
+    url: "https://asifkhan-portfolio.vercel.app/projects/ai-chatbot",
+    siteName: "Asif Khan®",
     type: "article",
+    images: [{ url: "/projects/ai-chatbot/opengraph-image", width: 1200, height: 630, alt: "AI chatbot project by Asif Khan" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Chatbot Project Case Study | Asif Khan",
+    description: "A streaming AI chat interface with Groq, saved conversations, personas, and Markdown replies.",
+    images: ["/projects/ai-chatbot/opengraph-image"],
   },
 };
 
