@@ -417,8 +417,7 @@ a { color: inherit; text-decoration: none; }
 .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
 .form-field input:focus-visible, .form-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .form-field-message { grid-column: 1 / -1; }
-.contact-honeypot { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.contact-honeypot input { font-size: 16px; }
+.contact-honeypot { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact-form-bottom { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; }
 .contact-form-bottom button { border: 0; font-family: inherit; cursor: pointer; }
 .contact-form-bottom button:disabled { cursor: wait; opacity: .65; }

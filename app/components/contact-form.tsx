@@ -100,16 +100,14 @@ export function ContactForm() {
           required
         />
       </div>
-      <div className="contact-honeypot" aria-hidden="true">
-        <label htmlFor="contact-company">Leave this field empty</label>
-        <input
-          id="contact-company"
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <input
+        className="contact-honeypot"
+        name="company"
+        type="text"
+        aria-hidden="true"
+        tabIndex={-1}
+        autoComplete="off"
+      />
       <div className="contact-form-bottom">
         <button className="button button-primary" type="submit" disabled={isSending}>
           {isSending ? "Sending…" : "Send your message"}
