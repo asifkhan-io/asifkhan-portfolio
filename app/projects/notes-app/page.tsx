@@ -4,23 +4,22 @@ import { BackToTop } from "../../components/back-to-top";
 import { SiteHeader } from "../../components/site-header";
 
 export const metadata: Metadata = {
-  title: "NotesApp Project Case Study",
+  title: "Notes App Project Case Study",
   description:
-    "Explore Asif Khan’s NotesApp case study: a Next.js notes app with Auth.js sign-in, user-scoped PostgreSQL data, and Drizzle ORM.",
-  keywords: ["Next.js notes app", "Auth.js", "PostgreSQL", "Drizzle ORM", "full-stack project"],
+    "Explore Asif Khan’s Notes app case study: a Next.js notes app with Auth.js sign-in, user-scoped PostgreSQL data, and Drizzle ORM.",
   alternates: { canonical: "/projects/notes-app" },
   openGraph: {
-    title: "NotesApp Project Case Study | Asif Khan",
+    title: "Notes App Project Case Study | Asif Khan",
     description:
       "A signed-in notes workflow built with Next.js, Auth.js, Drizzle ORM, and user-owned PostgreSQL records.",
     url: "https://asifkhan-portfolio.vercel.app/projects/notes-app",
     siteName: "Asif Khan®",
     type: "article",
-    images: [{ url: "/projects/notes-app/opengraph-image", width: 1200, height: 630, alt: "NotesApp full-stack project by Asif Khan" }],
+    images: [{ url: "/projects/notes-app/opengraph-image", width: 1200, height: 630, alt: "Notes app full-stack project by Asif Khan" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NotesApp Project Case Study | Asif Khan",
+    title: "Notes App Project Case Study | Asif Khan",
     description: "A signed-in notes workflow with Next.js, Auth.js, Drizzle ORM, and user-owned PostgreSQL data.",
     images: ["/projects/notes-app/opengraph-image"],
   },
@@ -69,7 +68,7 @@ export default function NotesAppCaseStudy() {
           <p className="section-index">CASE STUDY&nbsp; / &nbsp;FULL-STACK APPLICATION</p>
           <div className="case-hero-grid">
             <div>
-              <h1 id="case-title">Notes<span>App</span></h1>
+              <h1 id="case-title">Notes <span>app</span></h1>
               <p className="case-lede">
                 A personal notes workflow built around sign-in, user-owned data,
                 and a small set of focused actions.
@@ -117,7 +116,7 @@ export default function NotesAppCaseStudy() {
             <h2 id="overview-title">A small product.<br /><em>A full-stack shape.</em></h2>
             <div>
               <p>
-                NotesApp lets an authenticated user create notes, browse their
+                The Notes app lets an authenticated user create notes, browse their
                 own list, filter for important notes, and change a note’s
                 importance. The project goal visible in the implementation is
                 to connect that everyday workflow to real authentication and
@@ -141,7 +140,7 @@ export default function NotesAppCaseStudy() {
                 session to access only the signed-in user’s records.
               </p>
             </div>
-            <div className="architecture-flow" aria-label="NotesApp architecture">
+            <div className="architecture-flow" aria-label="Notes app architecture">
               <div className="architecture-node">
                 <span>01</span><strong>Browser</strong><small>Notes list · create form</small>
               </div>

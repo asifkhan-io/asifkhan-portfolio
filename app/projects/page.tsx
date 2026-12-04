@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Full-Stack, Next.js & AI Automation Projects",
   description:
     "Explore Asif Khan’s full-stack development portfolio: Next.js and React apps, a dental booking product, an AI chatbot, e-commerce work, and automation projects.",
-  keywords: ["full-stack developer projects", "Next.js projects", "React portfolio", "AI automation projects", "TypeScript applications"],
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | Asif Khan Full-Stack Developer",

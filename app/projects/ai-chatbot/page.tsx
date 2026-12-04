@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "AI Chatbot Project Case Study",
   description:
     "Explore Asif Khan’s AI chatbot case study: a Next.js chat interface with streaming Groq responses, saved conversations, and Markdown.",
-  keywords: ["Next.js AI chatbot", "Groq API", "AI product development", "streaming chat", "AI automation"],
   alternates: { canonical: "/projects/ai-chatbot" },
   openGraph: {
     title: "AI Chatbot Project Case Study | Asif Khan",
@@ -76,7 +75,7 @@ export default function AiChatbotCaseStudy() {
           <p className="section-index">CASE STUDY&nbsp; / &nbsp;AI INTERFACE</p>
           <div className="case-hero-grid">
             <div>
-              <h1 id="case-title">AI<span>Chat</span></h1>
+              <h1 id="case-title">AI <span>Chatbot</span></h1>
               <p className="case-lede">
                 A conversational interface built for streamed answers, saved
                 chats, and useful ways to work with a response.

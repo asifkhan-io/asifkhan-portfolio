@@ -15,8 +15,8 @@ export function SiteHeader({ isHome = false }: SiteHeaderProps) {
 
       <details className="site-menu">
         <summary className="mobile-menu-toggle" aria-label="Toggle navigation menu">
-          <span className="menu-label-open">MENU</span>
-          <span className="menu-label-close">CLOSE</span>
+          <span className="menu-label-open">Menu</span>
+          <span className="menu-label-close">Close</span>
           <span className="menu-toggle-icon" aria-hidden="true">
             <i />
             <i />

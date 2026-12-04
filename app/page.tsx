@@ -16,36 +16,20 @@ export default function Home() {
       <main id="main-content">
       <section className="hero page-shell" id="top" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> BS SOFTWARE ENGINEERING STUDENT · FULL-STACK DEVELOPER</p>
+          <p className="hero-availability"><span className="status-dot" aria-hidden="true" /> Available for remote opportunities</p>
           <h1 id="hero-title">
-            Full-stack developer.
-            <br />
-            <span>Building for</span> people.
+            I build fast <span>Next.js products</span> and practical <span>AI automations</span> for businesses.
           </h1>
-          <p className="hero-intro">
-            I’m Asif Khan, a software engineering student at IIUI in Islamabad.
-            I build full-stack web applications with React, Next.js, TypeScript,
-            and PostgreSQL, and explore practical AI automation.
+          <p className="hero-context">
+            BS Software Engineering student at IIUI · Islamabad, Pakistan
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">
-              Explore selected work <span aria-hidden="true">↓</span>
+              View work <span aria-hidden="true">↓</span>
             </a>
-            <a className="text-link" href="mailto:asifk.code@gmail.com">
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="hero-cv-actions" aria-label="Curriculum vitae">
-            <a href="/asif-khan-cv.pdf" target="_blank" rel="noreferrer">
-              View CV <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/asif-khan-cv.pdf" download="Asif-Khan-CV.pdf">
+            <a className="button button-secondary" href="/asif-khan-cv.pdf" download="Asif-Khan-CV.pdf">
               Download CV <span aria-hidden="true">↓</span>
             </a>
-          </div>
-          <div className="hero-footnote">
-            <span>OPEN TO REMOTE OPPORTUNITIES</span>
-            <span>BS SOFTWARE ENGINEERING · IIUI</span>
           </div>
         </div>
 
@@ -99,7 +83,7 @@ export default function Home() {
             </p>
             <p>
               My portfolio includes Clinova, a bilingual dental-clinic booking
-              product; NotesApp, a notes application with user-scoped data; and
+              product; Notes app, a notes application with user-scoped data; and
               a streaming AI chat interface. I’m interested in clear interfaces,
               dependable application logic, and useful AI automations.
             </p>
@@ -125,7 +109,7 @@ export default function Home() {
       <section className="contact-section page-shell" id="contact" aria-labelledby="contact-title">
         <p className="section-index">04 — CONTACT ASIF KHAN</p>
         <div className="contact-layout">
-          <h2 id="contact-title">Let’s make<br /><em>something matter.</em></h2>
+          <h2 id="contact-title">Let&apos;s build<br /><em>something that matters.</em></h2>
           <div className="contact-copy">
             <p>
               Have a product idea, a project question, or a role in mind? I’m

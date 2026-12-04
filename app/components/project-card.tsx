@@ -9,13 +9,12 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
   return (
     <article className={`project-card${featured ? " project-card-featured" : ""}`}>
       <div className={`project-visual visual-${project.visual}`}>
-        <span className="visual-index">{project.label}</span>
+        <span className="visual-index">{project.category}</span>
         <div className="visual-art" aria-hidden="true">
           <span className="visual-orb" />
           <span className="visual-panel visual-panel-one" />
           <span className="visual-panel visual-panel-two" />
           <span className="visual-panel visual-panel-three" />
-          <span className="visual-mark">{project.number}</span>
         </div>
         {project.href && <span className="visual-open" aria-hidden="true">↗</span>}
       </div>

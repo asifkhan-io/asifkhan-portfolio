@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "Clinova Project Case Study",
   description:
     "Explore Asif Khan’s Clinova case study: a bilingual dental clinic booking app built with Next.js, PostgreSQL, Drizzle ORM, and Better Auth.",
-  keywords: ["Clinova", "dental booking app", "Next.js project", "full-stack development", "PostgreSQL"],
   alternates: { canonical: "/projects/clinova" },
   openGraph: {
     title: "Clinova Project Case Study | Asif Khan",

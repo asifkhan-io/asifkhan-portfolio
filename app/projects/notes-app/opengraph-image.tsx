@@ -9,7 +9,7 @@ export default function OpenGraphImage() {
     <ProjectSocialCard
       number="02"
       category="Full-stack web application"
-      name="NotesApp"
+      name="Notes app"
       summary="A signed-in notes workspace with user-owned PostgreSQL data and server-side access."
     />,
     size,

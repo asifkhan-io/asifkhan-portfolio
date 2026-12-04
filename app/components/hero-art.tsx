@@ -59,7 +59,7 @@ export function HeroArt() {
         <span>02 / BUILDING</span>
         <strong>From first sketch<br />to shipped product.</strong>
       </div>
-      <div className="art-coordinate">33°41&apos; N<br />73°03&apos; E</div>
+      <div className="art-coordinate">33°41′ N,<br />73°03′ E</div>
       <div className="art-caption">A PRACTICE IN PROGRESS</div>
     </div>
   );

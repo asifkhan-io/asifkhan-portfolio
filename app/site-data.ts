@@ -8,7 +8,7 @@ export type Project = {
   caseStudy?: string;
   source?: string;
   visual: string;
-  label: string;
+  category: "Web App" | "AI" | "E-commerce" | "Automation";
 };
 
 export const projects: Project[] = [
@@ -22,11 +22,11 @@ export const projects: Project[] = [
     href: "https://clinova-beta.vercel.app/",
     caseStudy: "/projects/clinova",
     visual: "clinova",
-    label: "CARE / 01",
+    category: "Web App",
   },
   {
     number: "02",
-    name: "Notes, with a proper foundation",
+    name: "Notes app",
     type: "FULL-STACK WEB APP",
     description:
       "A signed-in notes workspace built on user-scoped PostgreSQL data, Drizzle queries, and a server-rendered Next.js interface.",
@@ -35,11 +35,11 @@ export const projects: Project[] = [
     caseStudy: "/projects/notes-app",
     source: "https://github.com/asifkhan-io/NotesApp",
     visual: "notes",
-    label: "N / 02",
+    category: "Web App",
   },
   {
     number: "03",
-    name: "A conversational AI interface",
+    name: "AI Chatbot",
     type: "AI PRODUCT",
     description:
       "A streaming Groq chat with browser-saved conversations, selectable assistant personas, Markdown replies, and image or text attachments.",
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     caseStudy: "/projects/ai-chatbot",
     source: "https://github.com/asifkhan-io/AI-Chatbot",
     visual: "chat",
-    label: "AI / 03",
+    category: "AI",
   },
   {
     number: "04",
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     stack: "Shopify · Liquid · Dawn",
     href: "https://boldstride.shop/",
     visual: "shop",
-    label: "SHOP / 04",
+    category: "E-commerce",
   },
   {
     number: "05",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     href: "https://travel-me-lilac.vercel.app/",
     source: "https://github.com/asifkhan-io/travel-me",
     visual: "travel",
-    label: "WEB / 05",
+    category: "Web App",
   },
   {
     number: "06",
@@ -83,17 +83,17 @@ export const projects: Project[] = [
     href: "https://nodemedcore.com/",
     source: "https://github.com/asifkhan-io/nodemedcore-react",
     visual: "med",
-    label: "WEB / 06",
+    category: "Web App",
   },
   {
     number: "07",
-    name: "Restaurant reservations, connected",
+    name: "Restaurant Reservations Automation",
     type: "AUTOMATION WORKFLOW",
     description:
       "A Make.com workflow that captures reservations in Airtable and Google Sheets, then sends AI-written SMS messages.",
     stack: "Make.com · Airtable · Google Sheets · OpenAI",
     visual: "flow",
-    label: "FLOW / 07",
+    category: "Automation",
   },
 ];
 

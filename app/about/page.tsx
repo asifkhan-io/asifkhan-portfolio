@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: { absolute: "About Asif Khan | Full-Stack Developer" },
   description:
     "Meet Asif Khan, a BS Software Engineering student at IIUI and full-stack developer in Islamabad building web applications and practical AI automations.",
-  keywords: ["Asif Khan", "full-stack developer Islamabad", "software engineering student", "Next.js developer"],
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Asif Khan | Full-Stack Developer",
@@ -51,8 +50,8 @@ export default function AboutPage() {
               <p>
                 I work with React, Next.js, TypeScript, and PostgreSQL to build
                 full-stack web products. My projects include Clinova, a bilingual
-                dental-clinic booking app; NotesApp, a user-scoped notes workspace;
-                and a streaming AI chat interface.
+                dental-clinic booking app; Notes app, a user-scoped notes workspace;
+                and a streaming AI Chatbot.
               </p>
               <p>
                 I’m also interested in AI automation. One portfolio project connects
@@ -60,7 +59,7 @@ export default function AboutPage() {
                 messages through Make.com.
               </p>
               <div className="content-page-links">
-                <a className="text-link" href="/asif-khan-cv.pdf" target="_blank" rel="noreferrer">
+                <a className="text-link" href="/asif-khan-cv.pdf" target="_blank" rel="noopener noreferrer">
                   View my CV <span aria-hidden="true">↗</span>
                 </a>
                 <a className="text-link" href="/asif-khan-cv.pdf" download="Asif-Khan-CV.pdf">

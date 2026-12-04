@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: { absolute: "Contact Asif Khan | Full-Stack Developer" },
   description:
     "Contact Asif Khan, a BS Software Engineering student and full-stack developer in Islamabad, Pakistan, about projects, collaboration, or remote opportunities.",
-  keywords: ["contact Asif Khan", "full-stack developer Islamabad", "Next.js developer contact"],
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Asif Khan | Full-Stack Developer",
@@ -34,7 +33,7 @@ export default function ContactPage() {
       <main id="main-content" className="content-page">
         <header className="content-page-heading page-shell">
           <p className="section-index">CONTACT ASIF KHAN</p>
-          <h1 className="content-page-title">Let’s talk about<br /><span>what you’re building.</span></h1>
+          <h1 className="content-page-title">Let&apos;s build<br /><span>something that matters.</span></h1>
           <p className="content-page-lede">
             I’m open to remote opportunities, thoughtful collaborations, and
             conversations about useful web products and practical AI automations.
