@@ -4,7 +4,7 @@ import * as z from "zod";
 
 const contactMessageSchema = z.object({
   name: z.string().trim().min(2).max(80).refine((value) => !/[\r\n]/.test(value)),
-  email: z.email().max(254),
+  email: z.string().trim().max(254).pipe(z.email()),
   message: z.string().trim().min(20).max(5000),
 });
 
@@ -118,9 +118,9 @@ export async function POST(request: Request) {
   if (
     typeof payload === "object" &&
     payload !== null &&
-    "website" in payload &&
-    typeof payload.website === "string" &&
-    payload.website.trim().length > 0
+    "company" in payload &&
+    typeof payload.company === "string" &&
+    payload.company.trim().length > 0
   ) {
     return json("Thanks for reaching out. I’ll be in touch soon.", 200);
   }
@@ -139,10 +139,9 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL;
   const to = process.env.CONTACT_TO_EMAIL;
 
-  if (!apiKey || !from || !to) {
+  if (!apiKey || !to) {
     return json(
       "The form is not configured yet. Please email asifk.code@gmail.com directly.",
       503,
@@ -152,7 +151,7 @@ export async function POST(request: Request) {
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from,
+      from: "Portfolio <onboarding@resend.dev>",
       to: [to],
       replyTo: result.data.email,
       subject: `Portfolio inquiry from ${result.data.name}`,

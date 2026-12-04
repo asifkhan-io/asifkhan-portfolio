@@ -60,7 +60,7 @@ export default function AboutPage() {
               <p>I work with React, Next.js, TypeScript, and PostgreSQL to build full-stack web products. My projects include Clinova, a bilingual dental-clinic booking app; Notes app, a user-scoped notes workspace; and a streaming AI Chatbot.</p>
               <p>I’m also interested in AI automation. One portfolio project connects reservation data in Airtable and Google Sheets with AI-written SMS messages through Make.com.</p>
               <div className="content-page-links">
-                <a className="text-link" href="/asif-khan-cv.pdf" target="_blank" rel="noopener noreferrer">View my CV <span aria-hidden="true">↗</span></a>
+                <a className="text-link" href="/asif-khan-cv.pdf" target="_blank" rel="noopener noreferrer">View CV <span aria-hidden="true">↗</span></a>
                 <a className="text-link" href="/asif-khan-cv.pdf" download="Asif-Khan-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
                 <a className="text-link" href="https://github.com/asifkhan-io" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               </div>
