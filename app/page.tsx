@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BackToTop } from "./components/back-to-top";
-import { ContactForm } from "./components/contact-form";
+import { DeferredContactForm } from "./components/deferred-contact-form";
 import { HeroArt } from "./components/hero-art";
 import { SiteHeader } from "./components/site-header";
 import { StructuredData } from "./components/structured-data";
@@ -36,8 +36,8 @@ export default function Home() {
             <a className="button button-primary" href="#work">
               View work <span aria-hidden="true">↓</span>
             </a>
-            <a className="button button-secondary" href="/asif-khan-cv.pdf" download="Asif-Khan-CV.pdf">
-              Download CV <span aria-hidden="true">↓</span>
+            <a className="button button-secondary" href="/asif-khan-cv.pdf" target="_blank" rel="noopener noreferrer">
+              View CV <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -140,7 +140,7 @@ export default function Home() {
           </div>
         </div>
         <a className="case-study-link" href="/contact">Contact page <span aria-hidden="true">↗</span></a>
-        <ContactForm />
+        <DeferredContactForm />
       </section>
       </main>
 

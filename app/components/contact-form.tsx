@@ -28,7 +28,7 @@ export function ContactForm() {
           name: formData.get("name"),
           email: formData.get("email"),
           message: formData.get("message"),
-          website: formData.get("website"),
+          company: formData.get("company"),
         }),
       });
 
@@ -101,10 +101,10 @@ export function ContactForm() {
         />
       </div>
       <div className="contact-honeypot" aria-hidden="true">
-        <label htmlFor="contact-website">Leave this field empty</label>
+        <label htmlFor="contact-company">Leave this field empty</label>
         <input
-          id="contact-website"
-          name="website"
+          id="contact-company"
+          name="company"
           type="text"
           tabIndex={-1}
           autoComplete="off"

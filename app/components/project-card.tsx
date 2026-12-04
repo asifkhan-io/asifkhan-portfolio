@@ -16,15 +16,20 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           <Image
             className="project-screenshot"
             src={project.image}
-            alt={`${project.name} interface preview (placeholder artwork)`}
-            fill
-            sizes={featured ? "(max-width: 700px) 100vw, 90vw" : "(max-width: 700px) 100vw, 50vw"}
+            width={800}
+            height={533}
+            alt={project.visual === "flow"
+              ? "Reservation automation flow from a booking webhook through Airtable and Google Sheets to an AI-written SMS follow-up"
+              : `${project.name} live website screenshot shown in a laptop frame`}
+            sizes={featured
+              ? "(max-width: 700px) 80vw, 800px"
+              : "(max-width: 700px) 80vw, (max-width: 1280px) 40vw, 400px"}
           />
+          {project.visual !== "flow" && <span className="laptop-base" aria-hidden="true" />}
         </div>
       </div>
       <div className="project-meta">
         <p className="project-type">{project.type}</p>
-        <span className="project-number">{project.number}</span>
       </div>
       <h3>{project.name}</h3>
       <p className="project-outcome">{project.outcome}</p>
