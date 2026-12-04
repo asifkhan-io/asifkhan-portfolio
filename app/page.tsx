@@ -125,7 +125,7 @@ export default function Home() {
               open to remote opportunities and thoughtful collaborations. Email
               me directly, message me on WhatsApp, or use the form below.
             </p>
-            <a className="contact-email" href="mailto:asifk.code@gmail.com">
+            <a className="contact-email" href="mailto:asif5781861@gmail.com" aria-label="Email Asif Khan">
               Email me directly <span aria-hidden="true">↗</span>
             </a>
             <a

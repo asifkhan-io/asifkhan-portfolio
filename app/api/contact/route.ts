@@ -3,7 +3,12 @@ import { createHash } from "node:crypto";
 import * as z from "zod";
 
 const contactMessageSchema = z.object({
-  name: z.string().trim().min(2).max(80).refine((value) => !/[\r\n]/.test(value)),
+  name: z
+    .string()
+    .trim()
+    .min(2)
+    .max(80)
+    .refine((value) => !/[\r\n]/.test(value)),
   email: z.string().trim().max(254).pipe(z.email()),
   message: z.string().trim().min(20).max(5000),
 });
@@ -30,12 +35,18 @@ function consumeLocalRateLimit(key: string): RateLimitResult {
   const existing = localRateLimits.get(key);
 
   if (!existing || existing.expiresAt <= now) {
-    localRateLimits.set(key, { count: 1, expiresAt: now + RATE_WINDOW_SECONDS * 1000 });
+    localRateLimits.set(key, {
+      count: 1,
+      expiresAt: now + RATE_WINDOW_SECONDS * 1000,
+    });
     return { allowed: true, retryAfter: 0 };
   }
 
   if (existing.count >= RATE_LIMIT) {
-    return { allowed: false, retryAfter: Math.max(1, Math.ceil((existing.expiresAt - now) / 1000)) };
+    return {
+      allowed: false,
+      retryAfter: Math.max(1, Math.ceil((existing.expiresAt - now) / 1000)),
+    };
   }
 
   existing.count += 1;
@@ -62,12 +73,23 @@ async function consumeRateLimit(request: Request): Promise<RateLimitResult> {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(["EVAL", script, "1", key, String(RATE_WINDOW_SECONDS)]),
+      body: JSON.stringify([
+        "EVAL",
+        script,
+        "1",
+        key,
+        String(RATE_WINDOW_SECONDS),
+      ]),
       cache: "no-store",
       signal: AbortSignal.timeout(1500),
     });
     const result: unknown = await response.json();
-    if (!response.ok || typeof result !== "object" || result === null || !("result" in result)) {
+    if (
+      !response.ok ||
+      typeof result !== "object" ||
+      result === null ||
+      !("result" in result)
+    ) {
       throw new Error("Rate-limit store returned an invalid response.");
     }
 
@@ -78,10 +100,15 @@ async function consumeRateLimit(request: Request): Promise<RateLimitResult> {
 
     const count = Number(values[0]);
     const retryAfter = Math.max(1, Number(values[1]) || RATE_WINDOW_SECONDS);
-    return { allowed: count <= RATE_LIMIT, retryAfter: count <= RATE_LIMIT ? 0 : retryAfter };
+    return {
+      allowed: count <= RATE_LIMIT,
+      retryAfter: count <= RATE_LIMIT ? 0 : retryAfter,
+    };
   } catch {
     if (!upstashWarningLogged) {
-      console.error("Contact rate-limit store is unavailable; using a per-instance fallback.");
+      console.error(
+        "Contact rate-limit store is unavailable; using a per-instance fallback.",
+      );
       upstashWarningLogged = true;
     }
     return consumeLocalRateLimit(key);
@@ -93,7 +120,12 @@ function json(message: string, status: number) {
 }
 
 export async function POST(request: Request) {
-  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+  if (
+    !request.headers
+      .get("content-type")
+      ?.toLowerCase()
+      .includes("application/json")
+  ) {
     return json("Send the form using the contact page.", 415);
   }
 
@@ -105,14 +137,20 @@ export async function POST(request: Request) {
   }
 
   if (rawBody.length > MAX_BODY_LENGTH) {
-    return json("Your message is too long. Please shorten it and try again.", 413);
+    return json(
+      "Your message is too long. Please shorten it and try again.",
+      413,
+    );
   }
 
   let payload: unknown;
   try {
     payload = JSON.parse(rawBody);
   } catch {
-    return json("The form data is invalid. Please check it and try again.", 400);
+    return json(
+      "The form data is invalid. Please check it and try again.",
+      400,
+    );
   }
 
   if (
@@ -128,7 +166,10 @@ export async function POST(request: Request) {
   const rateLimit = await consumeRateLimit(request);
   if (!rateLimit.allowed) {
     return Response.json(
-      { message: "You’ve sent several messages recently. Please try again in a few minutes." },
+      {
+        message:
+          "You’ve sent several messages recently. Please try again in a few minutes.",
+      },
       { status: 429, headers: { "Retry-After": String(rateLimit.retryAfter) } },
     );
   }
@@ -143,7 +184,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !to) {
     return json(
-      "The form is not configured yet. Please email asifk.code@gmail.com directly.",
+      "The form is not configured yet. Please email asif5781861@gmail.com directly.",
       503,
     );
   }
@@ -165,12 +206,18 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend rejected a portfolio contact email.");
-      return json("I couldn’t send that just now. Please email me directly instead.", 502);
+      return json(
+        "I couldn’t send that just now. Please email me directly instead.",
+        502,
+      );
     }
 
     return json("Thanks for reaching out. I’ll be in touch soon.", 200);
   } catch {
     console.error("Portfolio contact email delivery failed.");
-    return json("I couldn’t send that just now. Please email me directly instead.", 502);
+    return json(
+      "I couldn’t send that just now. Please email me directly instead.",
+      502,
+    );
   }
 }
